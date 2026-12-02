@@ -14,7 +14,7 @@
   prConcurrentLimit: 10,
   branchConcurrentLimit: 10,
   prHourlyLimit: 10,
-  separateMinorPatch: true,
+  separateMinorPatch: false,
   separateMajorMinor: true,
   dependencyDashboard: true,
   enabledManagers: [
@@ -37,6 +37,17 @@
       matchFileNames: [
         'aqua.yaml',
       ],
+    },
+    {
+      description: 'Separate minor and patch updates for Kubernetes related dependencies',
+      matchPackageNames: [
+        '/^k8s\\.io\\/.*/',
+        '/^kubernetes\\/.*/',
+        '/^kubernetes-sigs\\/.*/',
+        'kindest/node',
+        'sigs.k8s.io/controller-runtime',
+      ],
+      separateMinorPatch: true,
     },
     {
       description: 'Disable major/minor updates for Kubernetes related dependencies',
@@ -72,7 +83,6 @@
       description: 'Group non-Kubernetes minor and patch updates',
       groupName: 'non-Kubernetes dependencies',
       groupSlug: 'non-kubernetes-dependencies',
-      separateMinorPatch: false,
       matchPackageNames: [
         '!/^k8s\\.io\\/.*/',
         '!/^kubernetes\\/.*/',
@@ -89,7 +99,6 @@
       description: 'Group non-Kubernetes tools in aqua.yaml',
       groupName: 'aqua tools',
       groupSlug: 'aqua-tools',
-      separateMinorPatch: false,
       matchFileNames: [
         'aqua.yaml',
       ],
