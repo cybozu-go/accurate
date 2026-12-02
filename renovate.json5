@@ -69,7 +69,7 @@
       ],
     },
     {
-      description: 'Group non-Kubernetes minor updates',
+      description: 'Group non-Kubernetes minor and patch updates',
       groupName: 'non-Kubernetes dependencies',
       groupSlug: 'non-kubernetes-dependencies',
       matchPackageNames: [
@@ -81,25 +81,11 @@
       ],
       matchUpdateTypes: [
         'minor',
-      ],
-    },
-    {
-      description: 'Group non-Kubernetes patch updates',
-      groupName: 'non-Kubernetes dependencies',
-      groupSlug: 'non-kubernetes-dependencies',
-      matchPackageNames: [
-        '!/^k8s\\.io\\/.*/',
-        '!/^kubernetes\\/.*/',
-        '!/^kubernetes-sigs\\/.*/',
-        '!kindest/node',
-        '!sigs.k8s.io/controller-runtime',
-      ],
-      matchUpdateTypes: [
         'patch',
       ],
     },
     {
-      description: 'Group non-Kubernetes minor tools in aqua.yaml',
+      description: 'Group non-Kubernetes tools in aqua.yaml',
       groupName: 'aqua tools',
       groupSlug: 'aqua-tools',
       matchFileNames: [
@@ -112,21 +98,6 @@
       ],
       matchUpdateTypes: [
         'minor',
-      ],
-    },
-    {
-      description: 'Group non-Kubernetes patch tools in aqua.yaml',
-      groupName: 'aqua tools',
-      groupSlug: 'aqua-tools',
-      matchFileNames: [
-        'aqua.yaml',
-      ],
-      matchDepNames: [
-        '!/^kubernetes\\/.*/',
-        '!/^kubernetes-sigs\\/.*/',
-        '!aquaproj/aqua-registry',
-      ],
-      matchUpdateTypes: [
         'patch',
       ],
     },
