@@ -16,7 +16,6 @@
   prHourlyLimit: 10,
   separateMinorPatch: false,
   separateMajorMinor: true,
-  dependencyDashboard: true,
   enabledManagers: [
     'custom.regex',
     'dockerfile',
@@ -39,11 +38,19 @@
       ],
     },
     {
+      description: 'Group non-Kubernetes minor and patch updates (Kubernetes related dependencies are overridden by the following rules)',
+      groupName: 'non-Kubernetes dependencies',
+      matchUpdateTypes: [
+        'minor',
+        'patch',
+      ],
+    },
+    {
       description: 'Separate minor and patch updates for Kubernetes related dependencies',
       matchPackageNames: [
-        '/^k8s\\.io\\/.*/',
-        '/^kubernetes\\/.*/',
-        '/^kubernetes-sigs\\/.*/',
+        'k8s.io/**',
+        'kubernetes/**',
+        'kubernetes-sigs/**',
         'kindest/node',
         'sigs.k8s.io/controller-runtime',
       ],
@@ -52,9 +59,9 @@
     {
       description: 'Disable major/minor updates for Kubernetes related dependencies',
       matchPackageNames: [
-        '/^k8s\\.io\\/.*/',
-        '/^kubernetes\\/.*/',
-        '/^kubernetes-sigs\\/.*/',
+        'k8s.io/**',
+        'kubernetes/**',
+        'kubernetes-sigs/**',
         'kindest/node',
         'sigs.k8s.io/controller-runtime',
       ],
@@ -67,11 +74,10 @@
     {
       description: 'Group Kubernetes patch updates',
       groupName: 'Kubernetes patch dependencies',
-      groupSlug: 'kubernetes-patch-dependencies',
       matchPackageNames: [
-        '/^k8s\\.io\\/.*/',
-        '/^kubernetes\\/.*/',
-        '/^kubernetes-sigs\\/.*/',
+        'k8s.io/**',
+        'kubernetes/**',
+        'kubernetes-sigs/**',
         'kindest/node',
         'sigs.k8s.io/controller-runtime',
       ],
@@ -80,31 +86,14 @@
       ],
     },
     {
-      description: 'Group non-Kubernetes minor and patch updates',
-      groupName: 'non-Kubernetes dependencies',
-      groupSlug: 'non-kubernetes-dependencies',
-      matchPackageNames: [
-        '!/^k8s\\.io\\/.*/',
-        '!/^kubernetes\\/.*/',
-        '!/^kubernetes-sigs\\/.*/',
-        '!kindest/node',
-        '!sigs.k8s.io/controller-runtime',
-      ],
-      matchUpdateTypes: [
-        'minor',
-        'patch',
-      ],
-    },
-    {
       description: 'Group non-Kubernetes tools in aqua.yaml',
       groupName: 'aqua tools',
-      groupSlug: 'aqua-tools',
       matchFileNames: [
         'aqua.yaml',
       ],
       matchDepNames: [
-        '!/^kubernetes\\/.*/',
-        '!/^kubernetes-sigs\\/.*/',
+        '!kubernetes/**',
+        '!kubernetes-sigs/**',
         '!aquaproj/aqua-registry',
       ],
       matchUpdateTypes: [
@@ -132,7 +121,7 @@
       datasourceTemplate: 'docker',
       depNameTemplate: 'kindest/node',
       managerFilePatterns: [
-        '/^versions\\.env$/',
+        'versions.env',
       ],
       matchStrings: [
         'KUBERNETES_VERSION=(?<currentValue>[^@\\s]+)@(?<currentDigest>sha256:[a-f0-9]+)',
@@ -146,7 +135,7 @@
       depNameTemplate: 'cert-manager',
       registryUrlTemplate: 'https://charts.jetstack.io',
       managerFilePatterns: [
-        '/^versions\\.env$/',
+        'versions.env',
       ],
       matchStrings: [
         'CERT_MANAGER_VERSION=(?<currentValue>v[^\\s]+)',
