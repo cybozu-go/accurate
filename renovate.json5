@@ -74,6 +74,7 @@
     {
       description: 'Group Kubernetes patch updates',
       groupName: 'Kubernetes patch dependencies',
+      groupSlug: 'kubernetes-patch-dependencies',
       matchPackageNames: [
         'k8s.io/**',
         'kubernetes/**',
