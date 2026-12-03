@@ -1,5 +1,5 @@
 # Build the manager binary. This always executes in the native architecture of the building machine.
-FROM --platform=$BUILDPLATFORM ghcr.io/cybozu/golang:1.26.10.2_noble@sha256:8d900a9ee78c02dbe4e2d2e23800c4d21714dfaf8c679935afa668ca0993a0e4 AS builder
+FROM --platform=$BUILDPLATFORM ghcr.io/cybozu/golang:1.27.5.1_resolute@sha256:5e419dac6e73b43bf7a6c029dcd82e1234bb54d5907d83979a568f08efc1f786 AS builder
 
 ENV GOPROXY=https://golang.flatt.tech
 ENV NETRC=/run/secrets/netrc
