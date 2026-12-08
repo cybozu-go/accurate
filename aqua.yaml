@@ -14,12 +14,12 @@ registries:
     path: registry.yaml
 packages:
   # Kubernetes related dependencies
-  - name: kubernetes/code-generator/applyconfiguration-gen@v0.37.1
+  - name: kubernetes/code-generator/applyconfiguration-gen@v0.37.2
     registry: local
-  - name: kubernetes/code-generator/conversion-gen@v0.37.1
+  - name: kubernetes/code-generator/conversion-gen@v0.37.2
     registry: local
-  - name: kubernetes/kubectl@v1.37.1
-  - name: kubernetes-sigs/controller-runtime/setup-envtest@v0.25.2
+  - name: kubernetes/kubectl@v1.37.2
+  - name: kubernetes-sigs/controller-runtime/setup-envtest@v0.25.3
   - name: kubernetes-sigs/kind@v0.33.0
   - name: kubernetes-sigs/kubebuilder@v4.16.0
   - name: kubernetes-sigs/kustomize@kustomize/v5.8.3
