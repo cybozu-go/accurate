@@ -381,9 +381,9 @@ func (r *NamespaceReconciler) reconcileTemplateNamespace(ctx context.Context, ns
 // SetupWithManager sets up the controller with the Manager.
 func (r *NamespaceReconciler) SetupWithManager(mgr ctrl.Manager) error {
 	subNSHandler := func(o client.Object, q workqueue.TypedRateLimitingInterface[reconcile.Request]) {
-		q.Add(reconcile.Request{NamespacedName: types.NamespacedName{
+		q.Add(reconcile.Request{
 			Name: o.GetName(),
-		}})
+		})
 	}
 
 	return ctrl.NewControllerManagedBy(mgr).
