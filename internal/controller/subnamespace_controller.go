@@ -164,10 +164,10 @@ func (r *SubNamespaceReconciler) SetupWithManager(mgr ctrl.Manager) error {
 	nsHandler := func(ctx context.Context, o client.Object) (requests []reconcile.Request) {
 		parent := o.GetLabels()[accuratev2.LabelParent]
 		if parent != "" {
-			requests = append(requests, reconcile.Request{NamespacedName: types.NamespacedName{
+			requests = append(requests, reconcile.Request{
 				Namespace: parent,
 				Name:      o.GetName(),
-			}})
+			})
 		}
 		if o.GetDeletionTimestamp() != nil {
 			// The namespace is in terminating state.
@@ -180,10 +180,10 @@ func (r *SubNamespaceReconciler) SetupWithManager(mgr ctrl.Manager) error {
 				return
 			}
 			for _, sn := range snList.Items {
-				requests = append(requests, reconcile.Request{NamespacedName: types.NamespacedName{
+				requests = append(requests, reconcile.Request{
 					Namespace: sn.Namespace,
 					Name:      sn.Name,
-				}})
+				})
 			}
 		}
 		return
