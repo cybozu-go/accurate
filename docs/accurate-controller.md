@@ -53,11 +53,20 @@ watches:
 
 ## Command-line flags
 
+### Deprecated flags
+
+`--apiserver-qps-throttle` is deprecated. Using it emits a warning and continues
+to enable client-side rate limiting for now; it will be removed in the next
+major release. Remove this flag from your deployment configuration to use the
+default behavior, which does not enable client-side rate limiting. This flag
+does not configure API Priority and Fairness; that is configured on the
+Kubernetes API server.
+
 ```txt
 Flags:
       --add_dir_header                     If true, adds the file directory to the header of the log messages
       --alsologtostderr                    log to standard error as well as files (no effect when -logtostderr=true)
-      --apiserver-qps-throttle int         Maximum client-side QPS to the API server. Values greater than 0 enable throttling.
+      --apiserver-qps-throttle int         Maximum client-side QPS to the API server. Values greater than 0 enable throttling. (DEPRECATED: omit this flag to use the default behavior; it will be removed in the next major release)
       --cert-dir string                    webhook certificate directory
       --config-file string                 Configuration file path (default "/etc/accurate/config.yaml")
       --feature-gates mapStringBool        A set of key=value pairs that describe feature gates for alpha/experimental features. Options are:

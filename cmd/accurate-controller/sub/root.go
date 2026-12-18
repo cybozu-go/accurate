@@ -74,6 +74,7 @@ func init() {
 	fs.StringVar(&options.webhookAddr, "webhook-addr", ":9443", "Listen address for the webhook endpoint")
 	fs.StringVar(&options.certDir, "cert-dir", "", "webhook certificate directory")
 	fs.IntVar(&options.qps, "apiserver-qps-throttle", 0, "Maximum client-side QPS to the API server. Values greater than 0 enable throttling.")
+	fs.Lookup("apiserver-qps-throttle").Deprecated = "omit this flag to use the default behavior; it will be removed in the next major release"
 
 	fs.BoolVar(&options.webhookAllowCascadingDeletion, "webhook-allow-cascading-deletion", false, "Set to true to allow cascading deletion of namespaces (namespaces with children)")
 
