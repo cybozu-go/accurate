@@ -241,23 +241,23 @@
       "algorithm": "sha256"
     },
     {
-      "id": "http/dl.k8s.io/v1.37.2/bin/darwin/amd64/kubectl",
-      "checksum": "88379AFF5C8111DE6BE0A394ADFFBA2819E44CDE269F3AB23CEF76DE1A48EAA8",
+      "id": "http/dl.k8s.io/v1.37.4/bin/darwin/amd64/kubectl",
+      "checksum": "C05CA5243893C412800AAE8F5FBEC76408775BC4DF5BFF20C0D174CC8A51F410",
       "algorithm": "sha256"
     },
     {
-      "id": "http/dl.k8s.io/v1.37.2/bin/darwin/arm64/kubectl",
-      "checksum": "55701AF0D51815EE335F240E48ACF0959C3C23017ED3FA816E880C4A92BAE581",
+      "id": "http/dl.k8s.io/v1.37.4/bin/darwin/arm64/kubectl",
+      "checksum": "8D1FA50CC2F7D4BCE004A0FD91C3E4D25CB4F8AF4BA72C0CA2F6087C594B4E70",
       "algorithm": "sha256"
     },
     {
-      "id": "http/dl.k8s.io/v1.37.2/bin/linux/amd64/kubectl",
-      "checksum": "C04487523E7AA7D1493F7808174C899DB93D7A9CF57531420CD76B9BD415F8F4",
+      "id": "http/dl.k8s.io/v1.37.4/bin/linux/amd64/kubectl",
+      "checksum": "DBB78632A3CE9F64C5DBE98BF4200D3063EF67F806745CDF95CAF0E1497F4CA8",
       "algorithm": "sha256"
     },
     {
-      "id": "http/dl.k8s.io/v1.37.2/bin/linux/arm64/kubectl",
-      "checksum": "FCC16F63186659D9722014B7E02D5FDD2D4E669CB8C0AB66365D7D3B8BA03509",
+      "id": "http/dl.k8s.io/v1.37.4/bin/linux/arm64/kubectl",
+      "checksum": "266DA77A984D697E61062C7E37DDFEE81B95804913EA7E564A9188A04784D871",
       "algorithm": "sha256"
     },
     {
